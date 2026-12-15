@@ -1,4 +1,4 @@
 name,complexity,n_valid,mae,under,predict_ms,model_bytes,chosen
-median,0,34941,7.7286,4.6318,0.0138,481,False
-linear,1,34941,2.4295,1.2199,2.5105,2723,True
-boosting,2,34941,2.4387,1.2226,2.7244,306417,False
+median,0,34941,7.7286,4.6318,0.0121,481,False
+linear,1,34941,2.4295,1.2199,2.5023,2723,True
+boosting,2,34941,2.4387,1.2226,2.7874,306417,False

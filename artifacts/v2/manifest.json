@@ -32,8 +32,8 @@
   "config_sha256": "43a22f346de1396e4b21c994aef9d2736b8679fe0eb010c025ef767874732299",
   "code_sha256": "b2cfa5ded29f6a946dddfe693ef5ed59969134686a0440b3e12c4410eafb420a",
   "git": {
-    "commit": null,
-    "dirty": null
+    "commit": "9dd28007d88edb08188aba31e42b01a839c0fdc8",
+    "dirty": false
   },
   "seed": 2026,
   "split": {
