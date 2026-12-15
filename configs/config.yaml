@@ -1,0 +1,81 @@
+# Все числа учебные. Пути относительные (от корня проекта).
+seed: 2026
+
+data:
+  start: "2026-01-01"
+  days: 91                 # train 35, valid 21, test 21, stream 14
+  orders_per_day: 5000
+  warehouses: 10
+  users: 40000
+  distance_lognorm: {mean: 5.3, sigma: 0.8}   # км, обрезка 0..1000
+  rain_share: 0.2
+  load_update_min: 10      # загрузка склада обновляется раз в 10 мин
+  load_lag_min: [1, 20]    # задержка поступления обновления, равномерно
+  late_share: 0.05         # доля обновлений, которые приходят на 2-6 ч позже
+  label_lag_max_min: 60    # факт доставки поступает с задержкой до 1 ч
+  # формула срока (часы) из задания
+  formula: {base: 12, km: 0.04, load: 18, rain: 6, noise_sd: 3, min: 1, max: 168}
+  # смена состава заказов в потоке: с этого дня потока доля дальних маршрутов растёт
+  stream_shift: {from_day: 7, long_share: 0.35, long_km: [600, 1000]}
+
+periods:                   # номера дней от start, [начало, конец)
+  train: [0, 35]
+  valid: [35, 56]          # первая половина: выбор модели, вторая: интервал
+  test: [56, 77]
+  stream: [77, 91]
+
+label:
+  cohort_hours: 169        # 7 дней + 1 час: когорта закрыта, метки готовы
+
+features: [distance_km, rain, load, warehouse_id]
+slices:                    # выбраны до открытия теста
+  long_route: "distance_km > 600"
+  rain: "rain == 1"
+  high_load: "load > 0.8"
+
+ladder:
+  tolerance_mae: 0.05      # из моделей не хуже лучшей на 0.05 ч берём самую простую
+  max_predict_ms: 20       # бюджет на вызов модели (1 строка)
+
+interval: 0.9
+bootstrap: {n: 1000, unit: day}
+
+service:
+  version_dir: artifacts/v1
+  store_delay_ms: 8        # имитация сетевого хранилища признаков
+  store_timeout_ms: 30
+  max_inflight: 64         # очередь запросов; сверх лимита 503
+  p95_budget_ms: 100
+
+benchmark:
+  rps: 20
+  warmup: 50
+  repeats: 5
+  requests: 100
+  cache_ttl_s: 60
+
+rollout:
+  window_hours: 6
+  canary_share: 0.2
+  shadow_days: 1
+  canary_days: 3
+  min_n: 200               # меньше запросов в окне -> окно не считается
+  max_error_rate: 0.01     # 2 окна подряд выше -> откат
+  p95_budget_ms: 100       # 2 окна подряд выше -> откат
+  base_latency_ms: 13      # имитация задержки в потоке ~ медиана из bench.json
+  base_error_rate: 0.001
+  faults:                  # что ломается у кандидата v2 через fault_after_hours после старта канарейки
+    ok: {}
+    errors: {error_rate: 0.05, fault_after_hours: 12}
+    slow: {extra_ms: 150, fault_after_hours: 12}
+
+monitor:
+  window_hours: 6
+  psi_alert: 0.2
+  contract_alert: 0.01     # доля запросов, нарушивших контракт
+  contract_break: {from_day: 3, to_day: 5, share: 0.3}  # часть клиентов шлёт метры
+
+retrain:
+  max_mae_increase: 0.1
+  min_coverage: 0.88
+  holdout_days: 3

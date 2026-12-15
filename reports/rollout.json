@@ -1,0 +1,46 @@
+{
+  "ok": {
+    "final_state": "promoted",
+    "decision": {
+      "time": "2026-03-23 00:00:00",
+      "event": "promote",
+      "active": {
+        "version": "v2",
+        "model": "boosting",
+        "schema": "delivery-v1",
+        "model_sha256": "b0ee314bccad"
+      }
+    },
+    "recovered": false
+  },
+  "errors": {
+    "final_state": "rolled_back",
+    "decision": {
+      "time": "2026-03-21 00:00:00",
+      "event": "rollback",
+      "reason": "rollback: error_rate > 0.01 в 2 окнах подряд",
+      "active": {
+        "version": "v1",
+        "model": "linear",
+        "schema": "delivery-v1",
+        "model_sha256": "53f83621a09d"
+      }
+    },
+    "recovered": true
+  },
+  "slow": {
+    "final_state": "rolled_back",
+    "decision": {
+      "time": "2026-03-21 00:00:00",
+      "event": "rollback",
+      "reason": "rollback: p95 > 100 мс в 2 окнах подряд",
+      "active": {
+        "version": "v1",
+        "model": "linear",
+        "schema": "delivery-v1",
+        "model_sha256": "53f83621a09d"
+      }
+    },
+    "recovered": true
+  }
+}

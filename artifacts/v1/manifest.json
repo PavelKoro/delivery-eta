@@ -1,0 +1,75 @@
+{
+  "version": "v1",
+  "model": "linear",
+  "schema": "delivery-v1",
+  "features": [
+    "distance_km",
+    "rain",
+    "load",
+    "warehouse_id"
+  ],
+  "interval_level": 0.9,
+  "interval_q": 5.0325,
+  "fallback_hours": 30.145,
+  "fallback_load": 0.4345,
+  "known_warehouses": [
+    "W00",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09"
+  ],
+  "model_sha256": "53f83621a09d242ce5661e07018f08baab77b19e0aef37a7151a5d7e30439f70",
+  "data_sha256": {
+    "orders.csv": "ef906d68e39d148b17ba6991ae223fe6c6c1bdc049ea38709d03650693ae9180",
+    "load_updates.csv": "3d250967ab834fb7cf1151947cbb36181459be813aa1e2f8c960c12f03a1f50a"
+  },
+  "config_sha256": "43a22f346de1396e4b21c994aef9d2736b8679fe0eb010c025ef767874732299",
+  "code_sha256": "b2cfa5ded29f6a946dddfe693ef5ed59969134686a0440b3e12c4410eafb420a",
+  "git": {
+    "commit": null,
+    "dirty": null
+  },
+  "seed": 2026,
+  "split": {
+    "train": {
+      "from": "2026-01-01 00:00:00",
+      "to": "2026-02-05 00:00:00",
+      "labels_as_of": "2026-02-26 00:00:00",
+      "rows": 174755,
+      "excluded_immature": 0
+    },
+    "valid": {
+      "from": "2026-02-05 00:00:00",
+      "to": "2026-02-26 00:00:00",
+      "labels_as_of": "2026-02-26 00:00:00",
+      "rows": 69634,
+      "excluded_immature": 35283,
+      "select_rows": 34941,
+      "interval_rows": 34693
+    },
+    "test": {
+      "from": "2026-02-26 00:00:00",
+      "to": "2026-03-19 00:00:00",
+      "labels_as_of": "2026-03-26 01:00:00",
+      "rows": 105327,
+      "excluded_immature": 0
+    }
+  },
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "pyyaml": "6.0.4",
+    "fastapi": "0.162.0",
+    "pydantic": "2.14.1",
+    "uvicorn": "0.57.0"
+  }
+}

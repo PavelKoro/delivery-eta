@@ -1,0 +1,70 @@
+{
+  "version": "v3",
+  "model": "linear",
+  "schema": "delivery-v1",
+  "features": [
+    "distance_km",
+    "rain",
+    "load",
+    "warehouse_id"
+  ],
+  "interval_level": 0.9,
+  "interval_q": 5.0616,
+  "fallback_hours": 30.112,
+  "fallback_load": 0.4274,
+  "known_warehouses": [
+    "W00",
+    "W01",
+    "W02",
+    "W03",
+    "W04",
+    "W05",
+    "W06",
+    "W07",
+    "W08",
+    "W09"
+  ],
+  "model_sha256": "44d29f1edd294bbbceb5885d8c899fee6760c45aa98dd3dda352537e9871726c",
+  "data_sha256": {
+    "orders.csv": "ef906d68e39d148b17ba6991ae223fe6c6c1bdc049ea38709d03650693ae9180",
+    "load_updates.csv": "3d250967ab834fb7cf1151947cbb36181459be813aa1e2f8c960c12f03a1f50a"
+  },
+  "config_sha256": "43a22f346de1396e4b21c994aef9d2736b8679fe0eb010c025ef767874732299",
+  "code_sha256": "b2cfa5ded29f6a946dddfe693ef5ed59969134686a0440b3e12c4410eafb420a",
+  "git": {
+    "commit": null,
+    "dirty": null
+  },
+  "seed": 2026,
+  "split": {
+    "train": [
+      "2026-02-13 00:00:00",
+      "2026-03-27 00:00:00"
+    ],
+    "calib": [
+      "2026-03-27 00:00:00",
+      "2026-03-30 00:00:00"
+    ],
+    "holdout": [
+      "2026-03-30 00:00:00",
+      "2026-04-02 00:00:00"
+    ],
+    "labels_as_of": "2026-04-09 01:00:00",
+    "rows": {
+      "train": 210323,
+      "calib": 15020,
+      "holdout": 15058
+    }
+  },
+  "python": "3.13.18",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "pyyaml": "6.0.4",
+    "fastapi": "0.162.0",
+    "pydantic": "2.14.1",
+    "uvicorn": "0.57.0"
+  }
+}
